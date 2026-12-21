@@ -1,4 +1,4 @@
-# V8-closed | Micro-CT phase segmentation
+# Micro-CT phase segmentation
 
 Python implementation for the Ketton limestone co-injection experiments.
 This code starts from registered, cropped greyscale images. The author will share the experimental data separately on Zenodo. No scans, masks, phase labels or historical voxel counts are included.

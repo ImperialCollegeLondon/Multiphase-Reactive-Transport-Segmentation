@@ -1,0 +1,34 @@
+# Local environments and Python caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.env
+.env.*
+.DS_Store
+Thumbs.db
+
+# Experimental data, local path manifests and intermediate volumes
+data/
+*.am
+*.raw
+*.u1
+*.partial
+*.tif
+*.tiff
+*.npy
+*.npz
+*.zip
+*.json
+!paths.example.json
+
+# Outputs and diagnostic logs
+Q[123]_r*/
+mask_Q[123]*/
+scratch/
+results/
+QC_logs/
+counts.csv
+*.log
+*.tmp

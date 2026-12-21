@@ -1,0 +1,46 @@
+{
+  "Q1": {
+    "dry": "data/Q1/Exp4.dry.third_crop.V8.am",
+    "wet": "data/Q1/Exp4.saturated.third_crop.V8.am",
+    "core": "data/Q1/Exp4.common-core.V8-common-dry-wet-core-z5-erode8-r1.labels.am",
+    "reaction_0-2h": "data/Q1/0-2h.third_crop.V8.am",
+    "reaction_2-3h": "data/Q1/2-3h.third_crop.V8.am",
+    "reaction_3-6h": "data/Q1/3-6h.third_crop.V8.am",
+    "reaction_6-8h": "data/Q1/6-8h.third_crop.V8.am",
+    "reaction_8-10h": "data/Q1/8-10h.third_crop.V8.am",
+    "reaction_10-12h": "data/Q1/10-12h.third_crop.V8.am",
+    "reaction_12-14h": "data/Q1/12-14h.third_crop.V8.am",
+    "reaction_14-16h": "data/Q1/14-16h.third_crop.V8.am",
+    "reaction_16-18h": "data/Q1/16-18h.third_crop.V8.am",
+    "reaction_18-20h": "data/Q1/18-20h.third_crop.V8.am",
+    "reaction_20-22h": "data/Q1/20-22h.third_crop.V8.am",
+    "reaction_22-24h": "data/Q1/22-24h.third_crop.V8.am",
+    "reaction_24-26h": "data/Q1/24-26h.third_crop.V8.am",
+    "reaction_26-28h": "data/Q1/26-28h.third_crop.V8.am"
+  },
+  "Q2": {
+    "dry": "data/Q2/Exp1.dry.third_crop.V8.am",
+    "wet": "data/Q2/Exp1.saturated.third_crop.V8.am",
+    "core": "data/Q2/Exp1.common-core.V8-common-dry-wet-core-z5-erode8-r1.labels.am",
+    "reaction_0-1h": "data/Q2/0-1h.third_crop.V8.am",
+    "reaction_1-2h": "data/Q2/1-2h.third_crop.V8.am",
+    "reaction_2-3h": "data/Q2/2-3h.third_crop.V8.am",
+    "reaction_3-4h": "data/Q2/3-4h.third_crop.V8.am",
+    "reaction_4-5h": "data/Q2/4-5h.third_crop.V8.am",
+    "reaction_5-7.5h": "data/Q2/5-7.5h.third_crop.V8.am",
+    "reaction_7.5-10h": "data/Q2/7.5-10h.third_crop.V8.am"
+  },
+  "Q3": {
+    "dry": "data/Q3/Exp3.dry.third_crop.V8.am",
+    "wet": "data/Q3/Exp3.saturated.third_crop.V8.am",
+    "core": "data/Q3/Exp3.common-core.V8-common-dry-wet-core-z5-erode8-r1.labels.am",
+    "reaction_0-1h": "data/Q3/0-1h.third_crop.V8.am",
+    "reaction_1-2h": "data/Q3/1-2h.third_crop.V8.am",
+    "reaction_2-3h": "data/Q3/2-3h.third_crop.V8.am",
+    "reaction_3-4h": "data/Q3/3-4h.third_crop.V8.am",
+    "reaction_4-5h": "data/Q3/4-5h.third_crop.V8.am",
+    "reaction_5-6h": "data/Q3/5-6h.third_crop.V8.am",
+    "reaction_6-7h": "data/Q3/6-7h.third_crop.V8.am",
+    "reaction_7-8h": "data/Q3/7-8h.third_crop.V8.am"
+  }
+}

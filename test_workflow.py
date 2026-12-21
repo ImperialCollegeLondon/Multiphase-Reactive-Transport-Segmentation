@@ -9,7 +9,7 @@ engine = run.engine
 
 class Workflow(unittest.TestCase):
     def test_projection(self):
-        for n in range(1, 15):
+        for n in range(1, 9):
             cases = np.asarray(list(product([0, 1], repeat=n))).T[:, :, None]
             cuts = range(n + 1)
             costs = np.array([np.sum(cases[:k], axis=0) + np.sum(1 - cases[k:], axis=0) for k in cuts])

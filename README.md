@@ -1,43 +1,20 @@
-# Multiphase reactive transport image segmentation
+# V8-closed | Micro-CT phase segmentation
 
-Yuxin Cheng’s V8-closed workflow segments rock, CO₂ and brine in time-lapse
-micro-CT images from the Ketton limestone co-injection experiments. It tracks
-which pores formed through dissolution and measures connected porosity along
-the sample.
-
-The workflow starts with registered, cropped greyscale images. The experimental
-data will be shared separately on Zenodo. This repository contains code,
-configuration and tests only. It includes no experimental scans, sample masks,
-phase labels or historical voxel counts.
+Python implementation for the Ketton limestone co-injection experiments.
+This code starts from registered, cropped greyscale images. The author will share the experimental data separately on Zenodo. No scans, masks, phase labels or historical voxel counts are included.
 
 ## Getting started
 
-Use 64-bit Python 3.12 in a fresh virtual environment. Run these commands from
-the repository root. The study uses NumPy 2.2.6 and SciPy 1.14.1.
+Use 64-bit Python 3.12. Run these commands from the directory containing run.py.
 
 ~~~sh
 python -m pip install -r requirements.txt
-python -m unittest discover -v
-~~~
-
-The tests work without experimental data. A small synthetic cylinder exercises
-mask construction, two time intervals, nominal and bootstrap estimates, the
-saved phase labels and the connected-porosity audit. These checks establish
-software consistency. Reproducing the experimental results requires the scans.
-
-## Run a sample
-
-After placing the images under `data/Q2/`, verify the inputs and run the nominal case.
-
-~~~sh
+python test_workflow.py
 python run.py check Q2 --data data
 python run.py run Q2 --data data --rid 0 --output Q2_r00
-~~~
+~~~ 
 
-For a full run, use a new output directory with an existing parent and at least
-300 GiB free in addition to the inputs. Run one sample and one realisation at
-a time. If a run stops early, preserve the failed directory for diagnosis and
-choose a fresh output directory for the next attempt.
+The tests require no CT data. For a full run, use a new output directory with an existing parent and at least 300 GiB free. Run one sample and one realisation at a time.
 
 ## Inputs
 
@@ -53,15 +30,7 @@ The temporal fit uses the entire sequence. Include Q1 through 28 h and Q3 throug
 
 Use uncompressed little-endian Avizo .am files with uint16 intensities and a uint8 sample mask (0 outside, 1 inside). Reactive scans may also be headerless uint16 little-endian files named Q2_1.raw, Q2_2.raw and so on, starting at 1 in the order given in settings.py. Array order is Z, Y, X with shape 1923 by 1328 by 1328 and X fastest. Original .am names take precedence. The driver checks dimensions and file sizes. Check scan identity and orientation against the data record before running.
 
-For alternative names, copy [paths.example.json](paths.example.json) to
-`paths.json`, edit the paths and replace `--data data` with
-`--manifest paths.json`. Keep all the keys for the selected sample.
-Relative paths resolve against the manifest directory. RAW files have no
-header. Their byte order, orientation and scan identity need independent checks.
-
-The `check` command reads the mask to verify binary labels and nonempty
-cross-sections. This prevents undefined per-slice porosities. Each AM file
-must declare an uncompressed lattice at `@1` and explicit little-endian encoding.
+For alternative names, replace --data data with --manifest paths.json. The JSON file should map each sample ID to its file keys and paths, following the files dictionary in settings.py. Relative paths resolve against the manifest directory.
 
 ## Optional mask construction
 
@@ -69,9 +38,7 @@ must declare an uncompressed lattice at `@1` and explicit little-endian encoding
 python build_mask.py Q2 --dry data/Q2/Exp1.dry.third_crop.V8.am --wet data/Q2/Exp1.saturated.third_crop.V8.am --output mask_Q2
 ~~~
 
-Allow more than 8 GiB of free workspace. Copy the final
-`*.common-core.*.labels.am` file to the sample folder under its configured
-name. Keep the intermediate `intersection.am` out of the input set.
+Place the final common-core mask in the sample folder under its configured name. The intermediate intersection.am is not the final mask.
 
 ## Workflow and outputs
 
@@ -85,23 +52,4 @@ Use --rid 0 for the nominal segmentation. Use 1 to 5 for paired block-bootstrap 
 
 Three-phase outputs use 0 for the exterior, 1 for rock, 2 for CO2 and 3 for brine. Six-phase outputs use 2 and 3 for CO2 and brine in initial pores, and 4 and 5 for the same fluids in newly dissolved pores.
 
-## Inspect the results
-
-| Output | What to check |
-|---|---|
-| `run.json` | Scan paths, sizes and modification times, software hash, seed and versions |
-| `counts.csv` | Six label counts per interval, including the exterior |
-| `results/<interval>/` | Three-phase and six-phase Avizo labels, component summaries and calibration diagnostics |
-| `QC_logs/full_series_audit.json` | Nested pore geometry, dissolved volume and porosity profiles |
-| `verified.json` | Completion marker after the on-disk label and full-series checks |
-
-The driver reads back both saved volumes, checks the six-label counts and
-verifies the mapping `[0, 1, 2, 3, 2, 3]` voxel by voxel. For strict connected
-porosity, the workflow opens the pore mask by one voxel with six neighbours,
-then keeps face-connected components of at least 10,000 voxels that touch
-both Z faces with at least 64 voxels each.
-
-The numerical modules in `src/` retain the archived V8-closed implementation.
-The driver checks file encodings, manifests, mask contents and saved outputs.
-Review any recorded calibration warnings before interpreting a run.
-The logs contain local file paths and should remain with the data.
+This edition checks internal consistency without comparing against private reference counts. The segmentation functions in src are unchanged from the archived workflow.
